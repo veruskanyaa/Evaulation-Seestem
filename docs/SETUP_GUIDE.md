@@ -27,9 +27,28 @@ Prepared by: John Roque Batobalunos, Dianne Oloden, Yasmin G. Alimoren, Avriel C
 
 ---
 
-## Step 2: Open the Project Folder
+## Step 2: Get the Project
 
-- Locate this project folder on your computer (e.g. `Evaluation-System`)
+**Option A: Clone with Git (recommended)**
+- Install Git from: https://git-scm.com/download/win
+- Open Command Prompt or Terminal
+- Run:
+```
+git clone https://github.com/veruskanyaa/Evaulation-Seestem.git
+```
+- A folder called `Evaulation-Seestem` will be created
+
+**Option B: Download as ZIP**
+- Go to: https://github.com/veruskanyaa/Evaulation-Seestem
+- Click the green **Code** button
+- Click **Download ZIP**
+- Extract the ZIP file to a folder on your computer
+
+---
+
+## Step 3: Open the Project Folder
+
+- Open the downloaded/cloned folder
 - The folder should contain files like:
   - `Program.cs`
   - `Evaluation-System.csproj`
@@ -39,7 +58,7 @@ Prepared by: John Roque Batobalunos, Dianne Oloden, Yasmin G. Alimoren, Avriel C
 
 ---
 
-## Step 3: Open a Terminal in the Project Folder
+## Step 4: Open a Terminal in the Project Folder
 
 **Option A: Using File Explorer**
 - Open the project folder in File Explorer
@@ -53,7 +72,7 @@ Prepared by: John Roque Batobalunos, Dianne Oloden, Yasmin G. Alimoren, Avriel C
 
 ---
 
-## Step 4: Restore Dependencies
+## Step 5: Restore Dependencies
 
 - In the terminal, type:
 ```
@@ -64,7 +83,7 @@ dotnet restore
 
 ---
 
-## Step 5: Run the Application
+## Step 6: Run the Application
 
 - In the same terminal, type:
 ```
@@ -75,7 +94,7 @@ dotnet run
 
 ---
 
-## Step 6: Open in Browser
+## Step 7: Open in Browser
 
 - Open any browser (Chrome, Edge, Firefox)
 - Go to: **http://localhost:5000**
@@ -83,7 +102,7 @@ dotnet run
 
 ---
 
-## Step 7: Stop the Application
+## Step 8: Stop the Application
 
 - Go back to the terminal
 - Press `Ctrl + C` to stop the server
