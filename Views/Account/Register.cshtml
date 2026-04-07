@@ -1,0 +1,60 @@
+@model StudentFormViewModel
+@{
+    ViewData["Title"] = "Register";
+    Layout = "_Layout";
+}
+
+<div class="login-page">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-logo" style="background: none; width: 120px; height: 120px; border-radius: 50%; overflow: hidden;">
+                <img src="/images/logo-gef.gif" alt="Logo" style="width: 100%; height: 100%; object-fit: cover;" />
+            </div>
+            <h1>Student Registration</h1>
+            <p>Create your account to start rating teachers</p>
+        </div>
+        <div class="login-body">
+            <div asp-validation-summary="ModelOnly" class="validation-errors"></div>
+
+            <form asp-action="Register" method="post">
+                <div class="form-group">
+                    <label for="StudentId">
+                        <i class="bi bi-person-badge"></i> Student ID
+                    </label>
+                    <input asp-for="StudentId" class="form-control" placeholder="e.g. 2026-0004" autocomplete="off" />
+                    <span asp-validation-for="StudentId" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="FullName">
+                        <i class="bi bi-person"></i> Full Name
+                    </label>
+                    <input asp-for="FullName" class="form-control" placeholder="Enter your full name" />
+                    <span asp-validation-for="FullName" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="Password">
+                        <i class="bi bi-lock"></i> Password
+                    </label>
+                    <input asp-for="Password" class="form-control" placeholder="Create a password" />
+                    <span class="form-hint">
+                        <i class="bi bi-info-circle"></i> Choose a secure password you can remember.
+                    </span>
+                </div>
+
+                <div class="login-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-person-plus"></i>
+                        Create Account
+                    </button>
+                </div>
+
+                <div style="text-align: center; margin-top: 16px; font-size: 0.85rem; color: var(--text-secondary);">
+                    Already have an account?
+                    <a href="@Url.Action("Login", "Account")" style="color: var(--primary); font-weight: 600;">Sign In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,59 @@
+@model List<AdminLog>
+@{
+    ViewData["Title"] = "Activity Logs";
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-journal-text"></i> Admin Activity Logs</h2>
+    <span class="badge badge-primary">@Model.Count entries</span>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <i class="bi bi-journal-text"></i>
+        <h3>No Activity Yet</h3>
+        <p>Admin actions will be logged here.</p>
+    </div>
+}
+else
+{
+    <div class="card fade-in">
+        <div class="card-body">
+            @foreach (var log in Model)
+            {
+                <div class="log-entry">
+                    <div class="log-icon">
+                        @switch (log.Action)
+                        {
+                            case "Login":
+                                <i class="bi bi-box-arrow-in-right"></i>
+                                break;
+                            case "Create Teacher":
+                            case "Create Student":
+                            case "Create Subject":
+                                <i class="bi bi-plus-circle"></i>
+                                break;
+                            case "Edit Teacher":
+                                <i class="bi bi-pencil"></i>
+                                break;
+                            case "Delete Teacher":
+                            case "Delete Student":
+                            case "Delete Subject":
+                                <i class="bi bi-trash"></i>
+                                break;
+                            default:
+                                <i class="bi bi-activity"></i>
+                                break;
+                        }
+                    </div>
+                    <div class="log-content">
+                        <div class="log-action">@log.Action</div>
+                        <div class="log-details">@log.Details</div>
+                    </div>
+                    <div class="log-time">@log.Timestamp.ToString("MMM dd, yyyy hh:mm tt")</div>
+                </div>
+            }
+        </div>
+    </div>
+}

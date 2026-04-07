@@ -1,0 +1,56 @@
+@model List<Subject>
+@{
+    ViewData["Title"] = "Manage Subjects";
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-book"></i> Subjects</h2>
+    <a href="@Url.Action("CreateSubject", "Admin")" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Add Subject
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <i class="bi bi-book"></i>
+        <h3>No Subjects</h3>
+        <p>Add your first subject to get started.</p>
+    </div>
+}
+else
+{
+    <div class="table-container fade-in">
+        <table>
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Added</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var subject in Model)
+                {
+                    <tr>
+                        <td><span class="badge badge-primary">@subject.Code</span></td>
+                        <td><strong>@subject.Name</strong></td>
+                        <td>
+                            <span style="font-size: 0.82rem; color: var(--text-muted);">@subject.CreatedAt.ToString("MMM dd, yyyy")</span>
+                        </td>
+                        <td>
+                            <form asp-action="DeleteSubject" asp-route-id="@subject.Id" method="post"
+                                  data-confirm="Are you sure you want to delete this subject?"
+                                  style="display:inline;">
+                                <button type="submit" class="btn-icon danger" title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

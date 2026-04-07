@@ -1,0 +1,98 @@
+@model List<RatingDetailViewModel>
+@{
+    ViewData["Title"] = "All Ratings";
+    var teachers = ViewBag.Teachers as List<Teacher>;
+    var selectedTeacherId = ViewBag.SelectedTeacherId as int?;
+    var selectedPeriod = ViewBag.SelectedPeriod as string;
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-star-half"></i> Ratings</h2>
+    <span class="badge badge-primary">@Model.Count rating(s)</span>
+</div>
+
+<div class="filter-bar">
+    <form method="get" asp-action="Ratings" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <select name="teacherId" class="form-control" onchange="this.form.submit()" style="width: auto; min-width: 220px;">
+            <option value="">All Teachers</option>
+            @if (teachers != null)
+            {
+                @foreach (var teacher in teachers)
+                {
+                    <option value="@teacher.Id" selected="@(selectedTeacherId == teacher.Id)">@teacher.FullName</option>
+                }
+            }
+        </select>
+        <select name="period" class="form-control" onchange="this.form.submit()" style="width: auto; min-width: 160px;">
+            <option value="">All Periods</option>
+            @foreach (var p in new[] { "Prelim", "Midterm", "Semi-Finals", "Final" })
+            {
+                <option value="@p" selected="@(selectedPeriod == p)">@p</option>
+            }
+        </select>
+    </form>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <i class="bi bi-star"></i>
+        <h3>No Ratings Found</h3>
+        <p>No ratings have been submitted yet.</p>
+    </div>
+}
+else
+{
+    <div class="table-container fade-in">
+        <table>
+            <thead>
+                <tr>
+                    <th>Teacher</th>
+                    <th>Subject</th>
+                    <th>Period</th>
+                    <th>Stars</th>
+                    <th>Comment</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var rating in Model)
+                {
+                    <tr>
+                        <td><strong>@rating.TeacherName</strong></td>
+                        <td>
+                            <div>@rating.SubjectName</div>
+                            <div style="font-size: 0.78rem; color: var(--text-muted);">@rating.SubjectCode</div>
+                        </td>
+                        <td>
+                            <span class="badge badge-muted">@rating.Period</span>
+                        </td>
+                        <td>
+                            <div class="stars-display">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <i class="bi bi-star-fill @(i <= rating.Stars ? "star-filled" : "star-empty")"></i>
+                                }
+                            </div>
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(rating.Comment))
+                            {
+                                <div class="comment-card">
+                                    <p>@rating.Comment</p>
+                                </div>
+                            }
+                            else
+                            {
+                                <span style="color: var(--text-muted); font-size: 0.82rem;">—</span>
+                            }
+                        </td>
+                        <td>
+                            <span style="font-size: 0.82rem; color: var(--text-muted);">@rating.CreatedAt.ToString("MMM dd, yyyy")</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

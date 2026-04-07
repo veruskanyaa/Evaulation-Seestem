@@ -1,0 +1,72 @@
+@model StudentRatingHistory
+@{
+    ViewData["Title"] = "My Ratings";
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-clock-history"></i> Rating History</h2>
+    <span class="badge badge-primary">@Model.Ratings.Count rating(s)</span>
+</div>
+
+@if (!Model.Ratings.Any())
+{
+    <div class="empty-state">
+        <i class="bi bi-star"></i>
+        <h3>No Ratings Yet</h3>
+        <p>You haven't rated any teachers yet. Go to the dashboard to start rating.</p>
+        <a href="@Url.Action("Dashboard", "Student")" class="btn btn-primary" style="margin-top: 16px;">
+            <i class="bi bi-grid-1x2"></i> Go to Dashboard
+        </a>
+    </div>
+}
+else
+{
+    <div class="table-container fade-in">
+        <table>
+            <thead>
+                <tr>
+                    <th>Teacher</th>
+                    <th>Subject</th>
+                    <th>Rating</th>
+                    <th>Comment</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var rating in Model.Ratings)
+                {
+                    <tr>
+                        <td>
+                            <strong>@rating.TeacherName</strong>
+                        </td>
+                        <td>
+                            <div>@rating.SubjectName</div>
+                            <div style="font-size: 0.78rem; color: var(--text-muted);">@rating.SubjectCode</div>
+                        </td>
+                        <td>
+                            <div class="stars-display">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <i class="bi bi-star-fill @(i <= rating.Stars ? "star-filled" : "star-empty")"></i>
+                                }
+                            </div>
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(rating.Comment))
+                            {
+                                <span style="font-size: 0.85rem; color: var(--text-secondary);">@rating.Comment</span>
+                            }
+                            else
+                            {
+                                <span style="color: var(--text-muted); font-size: 0.82rem;">—</span>
+                            }
+                        </td>
+                        <td>
+                            <span style="font-size: 0.82rem; color: var(--text-muted);">@rating.CreatedAt.ToString("MMM dd, yyyy")</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

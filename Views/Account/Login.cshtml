@@ -1,0 +1,52 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_Layout";
+}
+
+<div class="login-page">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-logo" style="background: none; width: 120px; height: 120px; border-radius: 50%; overflow: hidden;">
+                <img src="/images/logo-gef.gif" alt="Logo" style="width: 100%; height: 100%; object-fit: cover;" />
+            </div>
+            <h1>BSIT Performance Rating</h1>
+            <p>1st Year Teacher's Performance Evaluation</p>
+        </div>
+        <div class="login-body">
+            <div asp-validation-summary="ModelOnly" class="validation-errors"></div>
+
+            <form asp-action="Login" method="post">
+                <input type="hidden" name="Role" value="Student" />
+
+                <div class="form-group">
+                    <label for="Username">
+                        <i class="bi bi-person"></i> Student ID
+                    </label>
+                    <input asp-for="Username" class="form-control" id="Username"
+                           placeholder="Enter your Student ID" autocomplete="off" />
+                </div>
+
+                <div class="form-group">
+                    <label for="Password">
+                        <i class="bi bi-lock"></i> Password
+                    </label>
+                    <input asp-for="Password" class="form-control" id="Password"
+                           placeholder="Enter your password" />
+                </div>
+
+                <div class="login-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Sign In
+                    </button>
+                </div>
+
+                <div style="text-align: center; margin-top: 16px; font-size: 0.85rem; color: var(--text-secondary);">
+                    Don't have an account?
+                    <a href="@Url.Action("Register", "Account")" style="color: var(--primary); font-weight: 600;">Register</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

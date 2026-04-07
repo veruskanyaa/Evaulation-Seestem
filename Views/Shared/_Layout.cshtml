@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — BSIT Performance Rating</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    @{
+        var role = Context.Session.GetString("Role");
+        var userName = Context.Session.GetString("UserName");
+        var isLoggedIn = role != null;
+    }
+
+    @if (isLoggedIn)
+    {
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="bi bi-star-fill"></i>
+                    <span>RateEd</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name">@userName</span>
+                    <span class="user-role">@role</span>
+                </div>
+            </div>
+
+            <div class="sidebar-nav">
+                @if (role == "Student")
+                {
+                    <a href="@Url.Action("Dashboard", "Student")" class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")">
+                        <i class="bi bi-grid-1x2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="@Url.Action("History", "Student")" class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "History" ? "active" : "")">
+                        <i class="bi bi-clock-history"></i>
+                        <span>My Ratings</span>
+                    </a>
+                }
+                else if (role == "Admin")
+                {
+                    <a href="@Url.Action("Dashboard", "Admin")" class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")">
+                        <i class="bi bi-grid-1x2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="@Url.Action("Teachers", "Admin")" class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Teachers" || ViewContext.RouteData.Values["action"]?.ToString() == "CreateTeacher" || ViewContext.RouteData.Values["action"]?.ToString() == "EditTeacher" ? "active" : "")">
+                        <i class="bi bi-person-workspace"></i>
+                        <span>Teachers</span>
+                    </a>
+                    <a href="@Url.Action("Subjects", "Admin")" class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Subjects" || ViewContext.RouteData.Values["action"]?.ToString() == "CreateSubject" ? "active" : "")">
+                        <i class="bi bi-book"></i>
+                        <span>Subjects</span>
+                    </a>
+                    <a href="@Url.Action("Students", "Admin")" class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Students" || ViewContext.RouteData.Values["action"]?.ToString() == "CreateStudent" ? "active" : "")">
+                        <i class="bi bi-people"></i>
+                        <span>Students</span>
+                    </a>
+                    <a href="@Url.Action("Ratings", "Admin")" class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Ratings" ? "active" : "")">
+                        <i class="bi bi-star-half"></i>
+                        <span>Ratings</span>
+                    </a>
+                    <a href="@Url.Action("Logs", "Admin")" class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Logs" ? "active" : "")">
+                        <i class="bi bi-journal-text"></i>
+                        <span>Activity Logs</span>
+                    </a>
+                }
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="@Url.Action("Logout", "Account")" class="nav-item logout-btn">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="main-content" id="mainContent">
+            <header class="top-bar">
+                <button class="mobile-toggle" onclick="toggleSidebar()">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h1 class="page-title">@ViewData["Title"]</h1>
+                <div class="top-bar-actions">
+                    @if (role == "Admin")
+                    {
+                        <a href="@Url.Action("ExportReport", "Admin")" class="btn btn-outline btn-sm" title="Export CSV">
+                            <i class="bi bi-download"></i>
+                            <span>Export</span>
+                        </a>
+                    }
+                </div>
+            </header>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">
+                    <i class="bi bi-check-circle"></i>
+                    <span>@TempData["Success"]</span>
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-error">
+                    <i class="bi bi-exclamation-circle"></i>
+                    <span>@TempData["Error"]</span>
+                </div>
+            }
+
+            <div class="content-area">
+                @RenderBody()
+            </div>
+        </div>
+
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    }
+    else
+    {
+        @RenderBody()
+    }
+
+    <script src="~/js/site.js"></script>
+</body>
+</html>

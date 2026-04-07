@@ -1,0 +1,119 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="page-header" style="margin-bottom: 16px;">
+    <h2><i class="bi bi-calendar3"></i> Evaluation Period</h2>
+    <div style="display: flex; align-items: center; gap: 8px;">
+        <form asp-action="SetPeriod" method="post" style="display: flex; align-items: center; gap: 8px;">
+            <select name="period" class="form-control" style="min-width: 160px; padding: 8px 12px;">
+                @foreach (var p in new[] { "Prelim", "Midterm", "Semi-Finals", "Final" })
+                {
+                    <option value="@p" selected="@(Model.ActivePeriod == p)">@p</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">Set Active</button>
+        </form>
+        <span class="badge badge-primary" style="font-size: 0.8rem;">Active: @Model.ActivePeriod</span>
+    </div>
+</div>
+
+<div style="margin-bottom: 16px;">
+    <div class="filter-bar">
+        <span style="font-size: 0.85rem; font-weight: 500;">Filter by period:</span>
+        <a href="@Url.Action("Dashboard")" class="btn btn-sm @(Model.FilterPeriod == null ? "btn-primary" : "btn-outline")">All</a>
+        @foreach (var p in new[] { "Prelim", "Midterm", "Semi-Finals", "Final" })
+        {
+            <a href="@Url.Action("Dashboard", new { period = p })" class="btn btn-sm @(Model.FilterPeriod == p ? "btn-primary" : "btn-outline")">@p</a>
+        }
+    </div>
+</div>
+
+<div class="stats-grid fade-in">
+    <div class="stat-card">
+        <div class="stat-icon teachers"><i class="bi bi-person-workspace"></i></div>
+        <div class="stat-value">@Model.TotalTeachers</div>
+        <div class="stat-label">Teachers</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon students"><i class="bi bi-people"></i></div>
+        <div class="stat-value">@Model.TotalStudents</div>
+        <div class="stat-label">Students</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon subjects"><i class="bi bi-book"></i></div>
+        <div class="stat-value">@Model.TotalSubjects</div>
+        <div class="stat-label">Subjects</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon ratings"><i class="bi bi-star-half"></i></div>
+        <div class="stat-value">@Model.TotalRatings</div>
+        <div class="stat-label">Total Ratings</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon average"><i class="bi bi-graph-up"></i></div>
+        <div class="stat-value">@Model.OverallAverage.ToString("F1")</div>
+        <div class="stat-label">Avg Rating</div>
+    </div>
+</div>
+
+<div class="page-header">
+    <h2><i class="bi bi-bar-chart"></i> Teacher Performance Overview</h2>
+</div>
+
+@if (!Model.Teachers.Any())
+{
+    <div class="empty-state">
+        <i class="bi bi-person-workspace"></i>
+        <h3>No Teachers Yet</h3>
+        <p>Add teachers to start tracking their performance.</p>
+    </div>
+}
+else
+{
+    <div class="table-container fade-in">
+        <table>
+            <thead>
+                <tr>
+                    <th>Teacher</th>
+                    <th>Subjects</th>
+                    <th>Total Ratings</th>
+                    <th>Overall Average</th>
+                    <th>Stars</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var teacher in Model.Teachers.OrderByDescending(t => t.OverallAverage))
+                {
+                    <tr>
+                        <td><strong>@teacher.TeacherName</strong></td>
+                        <td>
+                            @foreach (var subject in teacher.Subjects)
+                            {
+                                <div style="font-size: 0.82rem;">
+                                    @subject.SubjectCode — @subject.SubjectName
+                                    <span style="color: var(--text-muted);">
+                                        (@subject.AverageRating.ToString("F1") avg, @subject.RatingCount ratings)
+                                    </span>
+                                </div>
+                            }
+                        </td>
+                        <td>@teacher.TotalRatings</td>
+                        <td>
+                            <span class="star-value">@teacher.OverallAverage.ToString("F1")</span>
+                        </td>
+                        <td>
+                            <div class="stars-display">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <i class="bi bi-star-fill @(i <= Math.Round(teacher.OverallAverage) ? "star-filled" : "star-empty")"></i>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

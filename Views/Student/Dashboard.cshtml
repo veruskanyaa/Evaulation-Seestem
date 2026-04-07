@@ -1,0 +1,63 @@
+@model List<TeacherDashboardItem>
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-grid-1x2"></i> Rate Your Teachers</h2>
+    <span class="badge badge-primary">@Model.Sum(t => t.Subjects.Count(s => !s.AlreadyRated)) remaining</span>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <i class="bi bi-person-workspace"></i>
+        <h3>No Teachers Available</h3>
+        <p>There are no teachers assigned to subjects yet.</p>
+    </div>
+}
+else
+{
+    <div class="teacher-cards">
+        @foreach (var teacher in Model)
+        {
+            <div class="teacher-card fade-in">
+                <div class="teacher-card-header">
+                    <div class="teacher-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <div class="teacher-info">
+                        <h3>@teacher.TeacherName</h3>
+                        <span class="teacher-meta">
+                            @teacher.Subjects.Count subject(s)
+                        </span>
+                    </div>
+                </div>
+                <div class="teacher-card-body">
+                    @foreach (var subject in teacher.Subjects)
+                    {
+                        <div class="subject-row">
+                            <div class="subject-info">
+                                <div class="subject-name">@subject.SubjectName</div>
+                                <div class="subject-code">@subject.SubjectCode</div>
+                            </div>
+                            @if (subject.AlreadyRated)
+                            {
+                                <span class="badge badge-success">
+                                    <i class="bi bi-check-circle"></i> Rated
+                                </span>
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("Rate", "Student", new { id = subject.TeacherSubjectId })"
+                                   class="btn btn-primary btn-sm">
+                                    <i class="bi bi-star"></i> Rate
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,11 @@
+bin/
+obj/
+evaluation.db
+evaluation.db-shm
+evaluation.db-wal
+*.user
+*.suo
+.vs/
+*.swp
+*~
+.DS_Store

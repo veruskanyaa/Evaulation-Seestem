@@ -1,0 +1,84 @@
+@model RatingViewModel
+@{
+    ViewData["Title"] = "Rate Teacher";
+}
+
+<div class="rate-page fade-in">
+    <a href="@Url.Action("Dashboard", "Student")" class="btn btn-outline btn-sm" style="margin-bottom: 20px;">
+        <i class="bi bi-arrow-left"></i> Back to Dashboard
+    </a>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="rate-teacher-info">
+                <div class="teacher-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <div>
+                    <h3 style="font-size: 1.1rem; font-weight: 600;">@Model.TeacherName</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem;">
+                        @Model.SubjectName <span style="color: var(--text-muted);">(@Model.SubjectCode)</span>
+                    </p>
+                </div>
+            </div>
+
+            @if (Model.AlreadyRated)
+            {
+                <div class="empty-state">
+                    <i class="bi bi-check-circle" style="color: var(--success);"></i>
+                    <h3>Already Rated</h3>
+                    <p>You have already submitted a rating for this teacher in this subject.</p>
+                </div>
+            }
+            else
+            {
+                <form asp-action="Rate" method="post" class="rate-form">
+                    <input type="hidden" name="TeacherSubjectId" value="@Model.TeacherSubjectId" />
+
+                    <div class="form-group" style="text-align: center;">
+                        <label style="font-size: 1rem; margin-bottom: 12px;">How would you rate this teacher?</label>
+
+                        <div class="star-rating">
+                            <input type="radio" name="Stars" value="5" id="star5" />
+                            <label for="star5" title="Excellent"><i class="bi bi-star-fill"></i></label>
+
+                            <input type="radio" name="Stars" value="4" id="star4" />
+                            <label for="star4" title="Very Good"><i class="bi bi-star-fill"></i></label>
+
+                            <input type="radio" name="Stars" value="3" id="star3" />
+                            <label for="star3" title="Good"><i class="bi bi-star-fill"></i></label>
+
+                            <input type="radio" name="Stars" value="2" id="star2" />
+                            <label for="star2" title="Fair"><i class="bi bi-star-fill"></i></label>
+
+                            <input type="radio" name="Stars" value="1" id="star1" />
+                            <label for="star1" title="Poor"><i class="bi bi-star-fill"></i></label>
+                        </div>
+
+                        <div class="star-selected-text">Select a rating</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Comment">
+                            <i class="bi bi-chat-left-text"></i> Comment (Optional)
+                        </label>
+                        <textarea name="Comment" id="Comment" class="form-control"
+                                  placeholder="Share your feedback about this teacher... (This will be visible to the admin)"
+                                  rows="4"></textarea>
+                        <span class="form-hint">
+                            <i class="bi bi-info-circle"></i>
+                            Your identity will remain anonymous. If you leave this empty, no comment will be shown.
+                        </span>
+                    </div>
+
+                    <div class="btn-group" style="justify-content: flex-end; margin-top: 24px;">
+                        <a href="@Url.Action("Dashboard", "Student")" class="btn btn-outline">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send"></i> Submit Rating
+                        </button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>

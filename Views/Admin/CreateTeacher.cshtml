@@ -1,0 +1,58 @@
+@model TeacherFormViewModel
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Add Teacher" : "Edit Teacher";
+}
+
+<div style="max-width: 600px;">
+    <a href="@Url.Action("Teachers", "Admin")" class="btn btn-outline btn-sm" style="margin-bottom: 20px;">
+        <i class="bi bi-arrow-left"></i> Back to Teachers
+    </a>
+
+    <div class="card fade-in">
+        <div class="card-header">
+            <h3>
+                <i class="bi bi-@(Model.Id == 0 ? "plus-circle" : "pencil")"></i>
+                @(Model.Id == 0 ? "Add New Teacher" : "Edit Teacher")
+            </h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="@(Model.Id == 0 ? "CreateTeacher" : "EditTeacher")" method="post">
+                @if (Model.Id != 0)
+                {
+                    <input type="hidden" name="Id" value="@Model.Id" />
+                }
+
+                <div class="form-group">
+                    <label for="FullName">Full Name</label>
+                    <input asp-for="FullName" class="form-control" placeholder="e.g. Prof. Maria Santos" />
+                    <span asp-validation-for="FullName" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Assign Subjects</label>
+                    <div class="checkbox-group">
+                        @foreach (var subject in Model.AvailableSubjects)
+                        {
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="SelectedSubjectIds" value="@subject.Id"
+                                       @(Model.SelectedSubjectIds.Contains(subject.Id) ? "checked" : "") />
+                                <span>@subject.Code — @subject.Name</span>
+                            </label>
+                        }
+                    </div>
+                    @if (!Model.AvailableSubjects.Any())
+                    {
+                        <span class="form-hint">No subjects available. <a href="@Url.Action("CreateSubject", "Admin")">Create one first.</a></span>
+                    }
+                </div>
+
+                <div class="btn-group" style="justify-content: flex-end; margin-top: 24px;">
+                    <a href="@Url.Action("Teachers", "Admin")" class="btn btn-outline">Cancel</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg"></i> @(Model.Id == 0 ? "Add Teacher" : "Save Changes")
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

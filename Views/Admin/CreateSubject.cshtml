@@ -1,0 +1,38 @@
+@model SubjectFormViewModel
+@{
+    ViewData["Title"] = "Add Subject";
+}
+
+<div style="max-width: 500px;">
+    <a href="@Url.Action("Subjects", "Admin")" class="btn btn-outline btn-sm" style="margin-bottom: 20px;">
+        <i class="bi bi-arrow-left"></i> Back to Subjects
+    </a>
+
+    <div class="card fade-in">
+        <div class="card-header">
+            <h3><i class="bi bi-plus-circle"></i> Add New Subject</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="CreateSubject" method="post">
+                <div class="form-group">
+                    <label for="Code">Subject Code</label>
+                    <input asp-for="Code" class="form-control" placeholder="e.g. IT101" />
+                    <span asp-validation-for="Code" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="Name">Subject Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="e.g. Introduction to Computing" />
+                    <span asp-validation-for="Name" class="form-error"></span>
+                </div>
+
+                <div class="btn-group" style="justify-content: flex-end; margin-top: 24px;">
+                    <a href="@Url.Action("Subjects", "Admin")" class="btn btn-outline">Cancel</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg"></i> Add Subject
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
